@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高校数学 合同式(MOD)マスター - 難関大対策</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady();
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        /* Smooth transitions */
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-indigo-600 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-6">
+            <h1 class="text-2xl md:text-3xl font-bold flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                合同式(MOD)マスター
+            </h1>
+            <p class="mt-2 text-indigo-100 text-sm md:text-base">難関大の整数問題を瞬殺する「余りの世界」のルールを体感しよう</p>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-4 flex overflow-x-auto">
+            <button onclick="switchTab('intro')" id="tab-intro" class="px-4 py-3 font-medium text-sm md:text-base text-indigo-600 border-b-2 border-indigo-600 whitespace-nowrap transition-colors hover:bg-indigo-50">1. MODとは？</button>
+            <button onclick="switchTab('rules')" id="tab-rules" class="px-4 py-3 font-medium text-sm md:text-base text-slate-500 border-b-2 border-transparent whitespace-nowrap transition-colors hover:bg-indigo-50 hover:text-indigo-600">2. 魔法の4ルール</button>
+            <button onclick="switchTab('strategy')" id="tab-strategy" class="px-4 py-3 font-medium text-sm md:text-base text-slate-500 border-b-2 border-transparent whitespace-nowrap transition-colors hover:bg-indigo-50 hover:text-indigo-600">3. 難関大の定石</button>
+            <button onclick="switchTab('calc')" id="tab-calc" class="px-4 py-3 font-medium text-sm md:text-base text-slate-500 border-b-2 border-transparent whitespace-nowrap transition-colors hover:bg-indigo-50 hover:text-indigo-600">4. 実践計算ツール</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl mx-auto w-full px-4 py-8">
+        
+        <!-- Section 1: Intro -->
+        <section id="content-intro" class="tab-content active fade-in">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-l-4 border-indigo-500 pl-3">「余り」だけを考える世界</h2>
+            
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <h3 class="text-lg font-bold text-indigo-600 mb-3">時計の文字盤を思い出して！</h3>
+                <p class="mb-4 leading-relaxed">
+                    「10時の5時間後は何時ですか？」<br>
+                    $10 + 5 = 15$ ですが、私たちは自然と「3時」と答えます。これは無意識のうちに <strong>12で割った余り</strong> を計算しているからです。
+                </p>
+                <p class="mb-4 leading-relaxed">
+                    このように、「ある数 $M$ で割った余りが等しい」ことを数式で表したのが <strong>合同式（MOD）</strong> です。
+                </p>
+                
+                <div class="bg-indigo-50 border border-indigo-100 rounded-lg p-5 my-4">
+                    <p class="font-bold text-center text-lg mb-2">合同式の書き方</p>
+                    <div class="text-center text-xl overflow-x-auto">
+                        $$ 15 \equiv 3 \pmod{12} $$
+                    </div>
+                    <p class="text-sm text-center text-slate-600 mt-2">（読み方：15と3は、12を法として合同である）</p>
+                </div>
+                
+                <p class="leading-relaxed mt-4">
+                    つまり、「$\pmod M$（モッド エム）」という世界に入ると、<strong>$M$ の倍数はすべて $0$ として無視できる</strong>（リセットされる）ようになります。
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="font-bold text-slate-800 mb-2">例1： $\pmod 5$ の世界</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                        <li>$7 \equiv 2 \pmod 5$ （7を5で割ると余り2）</li>
+                        <li>$15 \equiv 0 \pmod 5$ （割り切れるなら余り0）</li>
+                        <li>$22 \equiv 2 \pmod 5$</li>
+                    </ul>
+                    <p class="mt-3 text-sm text-indigo-600 font-bold">★ 7と22は、5で割った余りが同じなので $7 \equiv 22 \pmod 5$ と書けます！</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="font-bold text-slate-800 mb-2">負の数の余り？</h3>
+                    <p class="text-slate-700 mb-2">MODの世界では、負の数も扱えます。「5を足したり引いたりしても値が変わらない」と考えます。</p>
+                    <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                        <li>$-1 \equiv -1 + 5 \equiv 4 \pmod 5$</li>
+                        <li>$-3 \equiv -3 + 5 \equiv 2 \pmod 5$</li>
+                    </ul>
+                    <p class="mt-3 text-sm text-indigo-600 font-bold">★ 余りが大きくなった時にマイナスを使うと計算が楽になります！</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Rules -->
+        <section id="content-rules" class="tab-content fade-in">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-l-4 border-indigo-500 pl-3">四則演算の魔法のルール</h2>
+            <p class="mb-6 text-slate-700">MODの最大のメリットは、<strong>「足す・引く・掛ける・累乗」の計算をする前に、中の数字を余りに置き換えてしまって良い</strong>という点です。（※割り算だけは特殊なので今回は除外します）</p>
+            
+            <div class="space-y-6">
+                <!-- Rule 1 & 2 -->
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col md:flex-row">
+                    <div class="bg-blue-50 p-6 md:w-1/3 flex flex-col justify-center">
+                        <h3 class="text-lg font-bold text-blue-800 mb-2">足し算・引き算</h3>
+                        <p class="text-sm text-blue-600">計算の前に余りにしてOK</p>
+                    </div>
+                    <div class="p-6 md:w-2/3">
+                        <p class="mb-3 text-slate-700">問題： $2023 + 999$ を $5$ で割った余りは？</p>
+                        <div class="bg-slate-50 p-3 rounded overflow-x-auto text-sm">
+                            <p>まともに計算： $2023 + 999 = 3022$。 $3022 \div 5 = 604$ 余り $2$</p>
+                            <p class="mt-2 text-indigo-600 font-bold">MODで計算：</p>
+                            <p>$2023 \equiv 3 \pmod 5$</p>
+                            <p>$999 \equiv 4 \pmod 5$</p>
+                            <p>よって、 $2023 + 999 \equiv 3 + 4 = 7$</p>
+                            <p>$7 \equiv 2 \pmod 5$ （答え：2）</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rule 3 -->
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col md:flex-row">
+                    <div class="bg-green-50 p-6 md:w-1/3 flex flex-col justify-center">
+                        <h3 class="text-lg font-bold text-green-800 mb-2">掛け算</h3>
+                        <p class="text-sm text-green-600">巨大な数も小さくしてから掛ける</p>
+                    </div>
+                    <div class="p-6 md:w-2/3">
+                        <p class="mb-3 text-slate-700">問題： $123 \times 456$ を $10$ で割った余り（一の位）は？</p>
+                        <div class="bg-slate-50 p-3 rounded overflow-x-auto text-sm">
+                            <p class="text-indigo-600 font-bold">MODで計算： $\pmod{10}$ で考えます。</p>
+                            <p>$123 \equiv 3 \pmod{10}$</p>
+                            <p>$456 \equiv 6 \pmod{10}$</p>
+                            <p>よって、 $123 \times 456 \equiv 3 \times 6 = 18$</p>
+                            <p>$18 \equiv 8 \pmod{10}$ （答え：8）</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rule 4 -->
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col md:flex-row">
+                    <div class="bg-purple-50 p-6 md:w-1/3 flex flex-col justify-center">
+                        <h3 class="text-lg font-bold text-purple-800 mb-2">累乗（最重要！）</h3>
+                        <p class="text-sm text-purple-600">受験で頻出。底だけ余りにしてOK</p>
+                    </div>
+                    <div class="p-6 md:w-2/3">
+                        <p class="mb-3 text-slate-700">問題： $13^3$ を $12$ で割った余りは？</p>
+                        <div class="bg-slate-50 p-3 rounded overflow-x-auto text-sm">
+                            <p>まともに計算： $13^3 = 2197$。これを12で割るのは面倒...</p>
+                            <p class="mt-2 text-indigo-600 font-bold">MODで計算：</p>
+                            <p>$13 \equiv 1 \pmod{12}$ なので、</p>
+                            <p>$13^3 \equiv 1^3 \pmod{12}$</p>
+                            <p>$1^3 = 1$ （答え：1）</p>
+                            <p class="text-red-500 mt-1 text-xs">※注意：指数（右上の小さな数）を余りに置き換えることはできません！底（下の大きな数）だけです。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Exam Strategy -->
+        <section id="content-strategy" class="tab-content fade-in">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-l-4 border-indigo-500 pl-3">難関大の定石「1」と「-1」を作れ</h2>
+            
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+                <p class="text-lg mb-4">大学入試の整数問題でよく出るのが <strong>「$A^N$ を $M$ で割った余りを求めよ」</strong> という超巨大な数の計算です。<br>ここで圧倒的な威力を発揮する必殺技があります。</p>
+                
+                <div class="bg-yellow-50 border-2 border-yellow-400 rounded-lg p-5 text-center my-6 shadow-sm transform rotate-1">
+                    <h3 class="text-xl font-bold text-yellow-800 mb-2">🔥 必殺技： $1$ または $-1$ を探し出せ！ 🔥</h3>
+                    <p class="text-yellow-700 font-medium">累乗を計算していく中で、余りが $1$ か $-1$ になる瞬間を見つける。<br>見つけたら、指数法則で一気に計算を飛ばす！</p>
+                </div>
+
+                <div class="mt-8 border-t pt-6">
+                    <h4 class="font-bold text-lg mb-4 text-slate-800 flex items-center gap-2">
+                        <span class="bg-slate-800 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">例</span>
+                        $7^{100}$ を $10$ で割った余りを求めよ。（一の位の数字）
+                    </h4>
+                    
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <div class="font-bold text-indigo-600 whitespace-nowrap">Step 1</div>
+                            <div>
+                                <p>まずは少しずつ累乗を計算して、$\pmod{10}$ の世界で $1$ か $-1$ になる数（つまり一の位が 1 か 9 の数）を探します。</p>
+                                <div class="bg-slate-50 p-3 rounded mt-2">
+                                    $7^1 \equiv 7 \pmod{10}$<br>
+                                    $7^2 = 49 \equiv 9 \equiv \mathbf{-1} \pmod{10}$ 👈 <strong>-1を発見！</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div class="font-bold text-indigo-600 whitespace-nowrap">Step 2</div>
+                            <div>
+                                <p>見つけた $7^2 \equiv -1$ を利用するために、元の指数 $100$ を分解します。<br>指数法則 $(a^x)^y = a^{x \times y}$ を使います。</p>
+                                <div class="bg-slate-50 p-3 rounded mt-2">
+                                    $7^{100} = (7^2)^{50}$
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="font-bold text-indigo-600 whitespace-nowrap">Step 3</div>
+                            <div>
+                                <p>$7^2$ の部分を、合同式のルールに従って $-1$ に置き換えます。</p>
+                                <div class="bg-slate-50 p-3 rounded mt-2 overflow-x-auto">
+                                    $$ (7^2)^{50} \equiv (-1)^{50} \pmod{10} $$
+                                    $$ (-1)^{50} = 1 $$
+                                </div>
+                                <p class="mt-2 font-bold text-red-600">答え： 1</p>
+                                <p class="text-sm text-slate-500 mt-1">※もし $7^{101}$ だったら？ $(-1)^{50} \times 7^1 = 1 \times 7 = 7$ となります！</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Interactive Calculator -->
+        <section id="content-calc" class="tab-content fade-in">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-l-4 border-indigo-500 pl-3">実践！ステップ解説付き計算機</h2>
+            
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-slate-100 border-b border-slate-200 px-6 py-4">
+                    <p class="text-sm text-slate-600">大学入試レベルの巨大な数の余りを、MODの考え方を使ってどのように解くか、ステップバイステップで解説を自動生成します。</p>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex flex-col md:flex-row gap-4 items-end mb-6">
+                        <div class="w-full md:w-1/4">
+                            <label class="block text-sm font-bold text-slate-700 mb-2">底 (A)</label>
+                            <input type="number" id="calc-base" value="3" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="例: 3">
+                        </div>
+                        <div class="w-full md:w-1/4">
+                            <label class="block text-sm font-bold text-slate-700 mb-2">指数 (N)</label>
+                            <input type="number" id="calc-exp" value="100" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="例: 100">
+                        </div>
+                        <div class="w-full md:w-1/4">
+                            <label class="block text-sm font-bold text-slate-700 mb-2">法・割る数 (M)</label>
+                            <input type="number" id="calc-mod" value="7" min="2" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="例: 7">
+                        </div>
+                        <div class="w-full md:w-1/4">
+                            <button onclick="calculatePowerMod()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow transition-colors flex justify-center items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
+                                </svg>
+                                計算＆解説
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center text-xl font-bold text-slate-800 mb-4 bg-slate-50 py-3 rounded-lg border border-slate-200" id="calc-formula-display">
+                        $$ 3^{100} \pmod{7} $$
+                    </div>
+
+                    <div id="calc-result" class="hidden bg-indigo-50 border border-indigo-200 rounded-lg p-6 mt-4 transition-all">
+                        <!-- Result content will be injected here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-slate-100 rounded-xl p-6 border border-slate-200">
+                <h3 class="font-bold text-slate-700 mb-2">試してみよう！有名問題</h3>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="setCalcValues(2, 2024, 3)" class="text-sm bg-white border border-slate-300 hover:border-indigo-500 hover:text-indigo-600 px-3 py-1 rounded transition-colors">$2^{2024} \pmod 3$</button>
+                    <button onclick="setCalcValues(13, 100, 5)" class="text-sm bg-white border border-slate-300 hover:border-indigo-500 hover:text-indigo-600 px-3 py-1 rounded transition-colors">$13^{100} \pmod 5$</button>
+                    <button onclick="setCalcValues(8, 77, 9)" class="text-sm bg-white border border-slate-300 hover:border-indigo-500 hover:text-indigo-600 px-3 py-1 rounded transition-colors">$8^{77} \pmod 9$</button>
+                    <button onclick="setCalcValues(3, 100, 13)" class="text-sm bg-white border border-slate-300 hover:border-indigo-500 hover:text-indigo-600 px-3 py-1 rounded transition-colors">$3^{100} \pmod{13}$</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-slate-400 py-6 text-center text-sm mt-auto">
+        <p>高校数学 合同式(MOD)マスター - 難関大合格への道</p>
+    </footer>
+
+    <!-- Scripts for Logic -->
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Show selected content
+            document.getElementById('content-' + tabId).classList.add('active');
+            
+            // Update tab styles
+            document.querySelectorAll('nav button').forEach(el => {
+                el.classList.remove('text-indigo-600', 'border-indigo-600');
+                el.classList.add('text-slate-500', 'border-transparent');
+            });
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.remove('text-slate-500', 'border-transparent');
+            activeBtn.classList.add('text-indigo-600', 'border-indigo-600');
+        }
+
+        // Mathematical True Modulo (handles negative numbers correctly)
+        function trueMod(n, m) {
+            return ((n % m) + m) % m;
+        }
+
+        // Modular Exponentiation (O(log exp))
+        function modPow(base, exp, mod) {
+            let res = 1;
+            let b = trueMod(base, mod);
+            let e = exp;
+            while (e > 0) {
+                if (e % 2 === 1) res = (res * b) % mod;
+                b = (b * b) % mod;
+                e = Math.floor(e / 2);
+            }
+            return res;
+        }
+
+        function setCalcValues(base, exp, mod) {
+            document.getElementById('calc-base').value = base;
+            document.getElementById('calc-exp').value = exp;
+            document.getElementById('calc-mod').value = mod;
+            calculatePowerMod();
+        }
+
+        // Live update of formula display
+        function updateFormulaDisplay() {
+            const b = document.getElementById('calc-base').value || 'A';
+            const e = document.getElementById('calc-exp').value || 'N';
+            const m = document.getElementById('calc-mod').value || 'M';
+            const display = document.getElementById('calc-formula-display');
+            display.innerHTML = `\\[ ${b}^{${e}} \\pmod{${m}} \\]`;
+            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([display]).catch(err => console.log(err));
+            }
+        }
+
+        document.getElementById('calc-base').addEventListener('input', updateFormulaDisplay);
+        document.getElementById('calc-exp').addEventListener('input', updateFormulaDisplay);
+        document.getElementById('calc-mod').addEventListener('input', updateFormulaDisplay);
+
+        // Generator for step-by-step explanation
+        function calculatePowerMod() {
+            const baseInput = document.getElementById('calc-base').value;
+            const expInput = document.getElementById('calc-exp').value;
+            const modInput = document.getElementById('calc-mod').value;
+            const resultDiv = document.getElementById('calc-result');
+
+            const base = parseInt(baseInput);
+            const exp = parseInt(expInput);
+            const mod = parseInt(modInput);
+
+            resultDiv.classList.remove('hidden');
+
+            // Validation
+            if (isNaN(base) || isNaN(exp) || isNaN(mod) || mod <= 1 || exp < 0) {
+                resultDiv.innerHTML = `<p class="text-red-600 font-bold p-4 bg-red-50 rounded">⚠️ 正しい数値を入力してください。<br>・法(M)は2以上の整数<br>・指数(N)は0以上の整数</p>`;
+                return;
+            }
+
+            let steps = [];
+            const bMod = trueMod(base, mod);
+            
+            steps.push(`<h4 class="font-bold text-lg text-indigo-800 border-b border-indigo-200 pb-2 mb-4">解説ステップ</h4>`);
+            steps.push(`<div class="space-y-4 text-slate-700">`);
+            
+            // Step 1: Reduce base
+            steps.push(`
+                <div>
+                    <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-1 rounded mb-1">Step 1</span>
+                    <p>まず、底（${base}）を法（${mod}）で割った余りを求め、底を小さくします。</p>
+                    <div class="overflow-x-auto my-2">
+                        \\[ ${base} \\equiv ${bMod} \\pmod{${mod}} \\]
+                    </div>
+                </div>
+            `);
+
+            if (bMod === 0) {
+                steps.push(`
+                    <div>
+                        <p>底が ${mod} の倍数になりました。したがって、何乗しても余りは 0 です。</p>
+                        <p class="mt-4 text-xl font-bold text-red-600">答え： 0</p>
+                    </div></div>
+                `);
+                renderResult(steps.join(''));
+                return;
+            }
+
+            if (exp === 0) {
+                steps.push(`
+                    <div>
+                        <p>指数が 0 なので、どんな数でも 0乗は 1 です。</p>
+                        <p class="mt-4 text-xl font-bold text-red-600">答え： 1</p>
+                    </div></div>
+                `);
+                renderResult(steps.join(''));
+                return;
+            }
+
+            // Step 2: Search for 1 or -1
+            let current = bMod;
+            let foundK = -1;
+            let foundVal = 0; // 1 or -1
+            
+            // We search up to M steps (or max 20 to avoid infinite loops in weird edge cases, though M is finite)
+            const searchLimit = Math.min(mod, 30);
+            
+            for (let k = 1; k <= searchLimit; k++) {
+                if (current === 1) { foundK = k; foundVal = 1; break; }
+                if (current === mod - 1) { foundK = k; foundVal = -1; break; }
+                current = (current * bMod) % mod;
+            }
+
+            if (foundK !== -1 && exp >= foundK) {
+                // We found a pattern! This is the classic exam strategy.
+                const valStr = foundVal === 1 ? "1" : "-1";
+                steps.push(`
+                    <div>
+                        <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-1 rounded mb-1">Step 2</span>
+                        <p>難関大の定石「余りが $1$ か $-1$ になる累乗」を探します。</p>
+                        <p>少しずつ計算してみると...</p>
+                        <div class="overflow-x-auto my-2">
+                            \\[ ${bMod}^{${foundK}} \\equiv ${valStr} \\pmod{${mod}} \\]
+                        </div>
+                        <p>となることが分かりました！これを利用して元の指数 ${exp} を分解します。</p>
+                    </div>
+                `);
+
+                const q = Math.floor(exp / foundK);
+                const r = exp % foundK;
+                
+                steps.push(`
+                    <div>
+                        <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-1 rounded mb-1">Step 3</span>
+                        <p>指数 ${exp} を ${foundK} で割ると、商が ${q}、余りが ${r} です。($ ${exp} = ${foundK} \\times ${q} + ${r} $)</p>
+                        <p>指数法則を使って式を変形し、先ほど見つけた ${valStr} を代入します。</p>
+                        <div class="overflow-x-auto my-2">
+                            \\[ ${bMod}^{${exp}} = (${bMod}^{${foundK}})^{${q}} \\times ${bMod}^{${r}} \\]
+                            \\[ \\equiv (${valStr})^{${q}} \\times ${bMod}^{${r}} \\pmod{${mod}} \\]
+                        </div>
+                    </div>
+                `);
+
+                const part1 = (foundVal === -1 && q % 2 !== 0) ? -1 : 1;
+                const part2 = modPow(bMod, r, mod);
+                const finalRes = trueMod(part1 * part2, mod);
+
+                steps.push(`
+                    <div>
+                        <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-1 rounded mb-1">Step 4</span>
+                        <p>あとは残りの部分を計算するだけです。</p>
+                        <div class="overflow-x-auto my-2">
+                            \\[ (-1)^{偶数} = 1, \\quad (-1)^{奇数} = -1 \\]
+                            \\[ (${valStr})^{${q}} \\times ${bMod}^{${r}} \\equiv ${part1} \\times ${part2} \\pmod{${mod}} \\]
+                        </div>
+                        <p class="mt-4 text-2xl font-bold text-red-600 bg-white p-3 rounded shadow-sm text-center border border-red-100">
+                            答え： ${finalRes}
+                        </p>
+                    </div>
+                `);
+
+            } else {
+                // Fallback to standard fast modular exponentiation description
+                const finalRes = modPow(bMod, exp, mod);
+                steps.push(`
+                    <div>
+                        <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-1 rounded mb-1">Step 2</span>
+                        <p>今回は簡単な $1$ や $-1$ が見つかりにくいため、コンピュータが内部で行う「繰り返し二乗法」という効率的な計算を使って余りを求めます。</p>
+                        <div class="overflow-x-auto my-2">
+                            \\[ ${bMod}^{${exp}} \\equiv ${finalRes} \\pmod{${mod}} \\]
+                        </div>
+                        <p class="mt-4 text-2xl font-bold text-red-600 bg-white p-3 rounded shadow-sm text-center border border-red-100">
+                            答え： ${finalRes}
+                        </p>
+                    </div>
+                `);
+            }
+
+            steps.push(`</div>`); // close space-y-4
+            renderResult(steps.join(''));
+        }
+
+        function renderResult(html) {
+            const resultDiv = document.getElementById('calc-result');
+            resultDiv.innerHTML = html;
+            // Ask MathJax to process the newly injected HTML
+            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([resultDiv]).catch(function (err) {
+                    console.error('MathJax rendering error: ', err.message);
+                });
+            }
+        }
+        
+        // Initial setup
+        updateFormulaDisplay();
+
+    </script>
+</body>
+</html>
